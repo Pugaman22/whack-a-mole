@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ударь Крота!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+    <style>
+        /* Добавленные стили для исправления визуальных проблем */
+        #lunki-field {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        .lunka {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .krot-appeared {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            bottom: -70px;
+            left: 5px;
+            transition: bottom 0.2s;
+            pointer-events: none;
+        }
+        
+        .krot-appeared.show {
+            bottom: 5px;
+        }
+        
+        .hit-face {
+            transform: rotate(180deg);
+            transition: transform 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Главные контейнеры -->
+    <div id="welcome-screen" class="screen active">
+        <h1>Добро пожаловать в игру "Ударь Крота!"</h1>
+        <div class="buttons-center">
+            <button id="play-button" class="button-icon"></button>
+            <button id="tasks-button" class="button-icon"></button>
+        </div>
+        <div class="bottom-menu">
+            <button id="inventory-button" class="button-icon"></button>
+            <button id="shop-button" class="button-icon"></button>
+            <button id="friends-button" class="button-icon"></button>
+            <button id="wallet-button" class="button-icon"></button>
+        </div>
+    </div>
+
+    <div id="game-container" class="screen hidden">
+        <h1>Ударь Крота!</h1>
+       
+ <!-- Верхняя панель с информацией -->
+        <div class="scoreboard">
+    <span id="timer">Время: 30 сек.</span>
+    <span id="score">Очки: 0</span>
+    <span id="current-level">Уровень: 1</span>
+    <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <span id="level-progress">0/15</span>
+</div>
+
+
+<div id="level-complete-screen" class="screen hidden">
+    <h1>Уровень пройден!</h1>
+    <p>Переход на уровень <span id="next-level">1</span></p>
+    <button id="continue-button">Продолжить</button>
+</div>
+
+<div id="end-screen" class="screen hidden">
+    <!-- Контент будет добавляться динамически -->
+</div>
+
+        <!-- Фоновая трава -->
+        <div class="game-background"></div>
+        <!-- Сетка из лунок -->
+        <div id="lunki-field">
+            <div class="lunka" id="lunka1"></div>
+            <div class="lunka" id="lunka2"></div>
+            <div class="lunka" id="lunka3"></div>
+            <div class="lunka" id="lunka4"></div>
+            <div class="lunka" id="lunka5"></div>
+            <div class="lunka" id="lunka6"></div>
+            <div class="lunka" id="lunka7"></div>
+            <div class="lunka" id="lunka8"></div>
+            <div class="lunka" id="lunka9"></div>
+            <div class="lunka" id="lunka10"></div>
+            <div class="lunka" id="lunka11"></div>
+            <div class="lunka" id="lunka12"></div>
+            <div class="lunka" id="lunka13"></div>
+            <div class="lunka" id="lunka14"></div>
+            <div class="lunka" id="lunka15"></div>
+            <div class="lunka" id="lunka16"></div>
+            <div class="lunka" id="lunka17"></div>
+            <div class="lunka" id="lunka18"></div>
+            <div class="lunka" id="lunka19"></div>
+            <div class="lunka" id="lunka20"></div>
+            <div class="lunka" id="lunka21"></div>
+            <div class="lunka" id="lunka22"></div>
+            <div class="lunka" id="lunka23"></div>
+            <div class="lunka" id="lunka24"></div>
+            <div class="lunka" id="lunka25"></div>
+        </div>
+    </div>
+
+    <!-- Экран заданий -->
+    <div id="tasks-screen" class="screen hidden">
+        <h1>Задания</h1>
+        <div class="tasks-list">
+             <div class="task-button">Подписаться на Telegram канал 1 <span class="reward">+10 очков</span></div>
+        <div class="task-button">Подписаться на Telegram канал 2 <span class="reward">+10 очков</span></div>
+        <div class="task-button">Подписаться на Telegram канал 3 <span class="reward">+10 очков</span></div>
+
+        <div class="task-button">Подписаться на YouTube канал 1 <span class="reward">+15 очков</span></div>
+        <div class="task-button">Подписаться на YouTube канал 2 <span class="reward">+15 очков</span></div>
+        <div class="task-button">Подписаться на YouTube канал 3 <span class="reward">+15 очков</span></div>
+
+        <div class="task-button">Подписаться на Rutube канал 1 <span class="reward">+20 очков</span></div>
+        <div class="task-button">Подписаться на Rutube канал 2 <span class="reward">+20 очков</span></div>
+        <div class="task-button">Подписаться на Rutube канал 3 <span class="reward">+20 очков</span></div>
+        </div>
+        <button id="back-to-menu" class="button-icon" style="background-image: url('images/back.png')"></button>
+    </div>
+
+    <!-- Экран друзей -->
+    <div id="friends-screen" class="screen hidden">
+        <h1>Друзья</h1>
+        <p>Ваша реферальная ссылка: <a href="#" id="referral-link">https://example.com/ref/12345</a></p>
+        <table id="friends-list">
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Очки</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Друг 1</td>
+                    <td>100</td>
+                </tr>
+                <tr>
+                    <td>Друг 2</td>
+                    <td>150</td>
+                </tr>
+                <tr>
+                    <td>Друг 3</td>
+                    <td>200</td>
+                </tr>
+                <tr>
+                    <td>Друг 4</td>
+                    <td>250</td>
+                </tr>
+                <tr>
+                    <td>Друг 5</td>
+                    <td>300</td>
+                </tr>
+            </tbody>
+        </table>
+        <button id="back-to-menu-friends" class="button-icon" style="background-image: url('images/back.png')"></button>
+    </div>
+
+    <!-- Экран рюкзака -->
+    <div id="inventory-screen" class="screen hidden">
+        <h1>Ваша коллекция NFT</h1>
+        <div id="nft-collection">
+            <div class="nft-item"><img src="images/krotnft.png" alt="NFT"></div>
+            <div class="nft-item"><img src="images/krotnft.png" alt="NFT"></div>
+            <div class="nft-item"><img src="images/krotnft.png" alt="NFT"></div>
+            <div class="nft-item"><img src="images/krotnft.png" alt="NFT"></div>
+            <div class="nft-item"><img src="images/krotnft.png" alt="NFT"></div>
+        </div>
+        <button id="back-to-menu-inventory" class="button-icon" style="background-image: url('images/back.png')"></button>
+    </div>
+
+    <!-- Экран магазина -->
+    <div id="shop-screen" class="screen hidden">
+        <h1>Магазин</h1>
+        <h2>Молотки</h2>
+        <div id="hammer-collection">
+            <div class="item"><img src="images/krotnft.png" alt="Молоток"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Молоток"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Молоток"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Молоток"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Молоток"></div>
+        </div>
+        <h2>Каски</h2>
+        <div id="helmet-collection">
+            <div class="item"><img src="images/krotnft.png" alt="Касок"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Касок"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Касок"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Касок"></div>
+            <div class="item"><img src="images/krotnft.png" alt="Касок"></div>
+        </div>
+        <button id="back-to-menu-shop" class="button-icon" style="background-image: url('images/back.png')"></button>
+    </div>
+
+    <!-- Экран кошелька -->
+    <div id="wallet-screen" class="screen hidden">
+        <h1>Подключи свой кошелек</h1>
+        <button id="back-to-menu-wallet" class="button-icon" style="background-image: url('images/back.png')"></button>
+    </div>
+
+    <!-- Экран выбора игры -->
+    <div id="game-choose-screen" class="screen hidden">
+        <h1>Выберите режим игры</h1>
+        <div class="buttons-center">
+            <button id="play-solo-button" class="button-icon" style="background-image: url('images/fight.png')"></button>
+            <button id="play-pvp-button" class="button-icon" style="background-image: url('images/pvp.png')"></button>
+            <button id="play-tournament-button" class="button-icon" style="background-image: url('images/tournament.png')"></button>
+        </div>
+        <button id="back-to-menu-game-choose" class="button-icon" style="background-image: url('images/back.png')"></button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

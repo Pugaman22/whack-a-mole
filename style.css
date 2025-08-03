@@ -1,0 +1,379 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #5ac0e8;
+    color: white;
+    overflow: hidden;
+}
+
+/* Стили экранов */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background-image: url('background.jpg'); /* Путь к фоновому изображению */
+    background-size: cover;       /* растягивает по области */
+    background-position: center;  /* центрирует */
+    background-repeat: no-repeat; /* без повторения */
+    background-attachment: fixed; /* фиксирует фон */
+}
+
+.screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Чёрный слой с прозрачностью 40% */
+    z-index: 0; /* Слой под контентом */
+}
+
+.screen > * {
+    position: relative;
+    z-index: 1;
+}
+
+.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Кнопки меню */
+.button-icon {
+    width: 120px;
+    height: 120px;
+    border: none;
+    background-color: transparent;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.button-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Игровое поле */
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+    justify-content: flex-start; /* Выравниваем содержимое по верху */
+align-items: center;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+height: 40px;
+    margin-bottom: 5px; /* Уменьшаем отступ */
+    font-size: 12px; /* Уменьшаем размер шрифта */
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 5px;
+}
+
+.game-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow-y: auto;
+    padding: 5px 0;
+}
+
+.progress-container {
+    width: 200px;
+    height: 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #ffcc00;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+#level-complete-screen {
+    background: rgba(0,0,0,0.8);
+    color: white;
+    text-align: center;
+}
+
+#level-complete-screen .progress-animation {
+    width: 100px;
+    height: 100px;
+    margin: 20px auto;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+#lunki-field {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 5px;
+    flex-grow: 1;
+    align-content: center;
+}
+
+.lunka {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.1); /* Прозрачный белый фон */
+    border-radius: 50%;              /* Округлые края */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1); /* Немного тени для объема */
+    position: relative;
+    cursor: pointer;
+overflow: hidden; /* Важно: обрезаем всё, что выходит за границы */
+}
+
+.krot-appeared {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    bottom: -50px;
+    left: 5px;
+    transition: bottom 0.2s;
+    z-index: 1; /* Устанавливаем базовый z-index */
+}
+
+
+.krot-appeared.show {
+    bottom: 5px;
+}
+
+/* Стиль для бомбы */
+.krot-appeared.bomb {
+    background-image: url('images/bomb.png'); /* Указываем путь к бомбе */
+    z-index: 2; /* Бомба поверх крота */
+}
+
+/* Стиль для обычного крота */
+.krot-appeared:not(.bomb) {
+    background-image: url('images/krot.png'); /* Указываем путь к кроту */
+}
+
+/* Стиль после попадания */
+.hit-face {
+    background-image: url('images/krot-hit.png') !important; /* Принудительно меняем изображение */
+    transition: none; /* Отключаем анимацию, чтобы изменение было мгновенным */
+    transform: none !important;
+}
+
+/* Фоновая трава */
+.game-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Покроет только игровое поле */
+    height: 100%;
+    background-image: url('images/grass-background.png'); /* Укажите путь к фоновому изображению */
+    background-size: cover;
+    z-index: -1;
+}
+
+/* Стили экрана заданий */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.task-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1em;
+    background-color: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-align: left;
+    color: #333; /* Темный цвет текста */
+}
+
+.task-button:hover {
+    background-color: #ffe58f;
+}
+
+/* Стили экрана друзей */
+#friends-screen {
+    padding: 20px;
+}
+
+#friends-list {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#friends-list th,
+#friends-list td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+#friends-list th {
+    background-color: #f2f2f2;
+}
+
+/* Стили экрана рюкзака */
+#inventory-screen {
+    padding: 20px;
+}
+
+#nft-collection {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.nft-item {
+    width: 150px;
+    height: 150px;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.nft-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Стили экрана магазина */
+#shop-screen {
+    padding: 20px;
+}
+
+#hammer-collection,
+#helmet-collection {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.item {
+    width: 150px;
+    height: 150px;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Стили экрана кошелька */
+#wallet-screen {
+    padding: 20px;
+}
+
+/* Стили экрана выбора игры */
+#game-choose-screen {
+    padding: 20px;
+}
+
+.buttons-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Пути к иконкам кнопок */
+#play-button {
+    background-image: url('images/play.png');
+}
+
+#tasks-button {
+    background-image: url('images/tasks.png');
+}
+
+#inventory-button {
+    background-image: url('images/inventory.png');
+}
+
+#shop-button {
+    background-image: url('images/shop.png');
+}
+
+#friends-button {
+    background-image: url('images/friends.png');
+}
+
+#wallet-button {
+    background-image: url('images/wallet.png');
+}
+
+/* Для мобильных устройств */
+@media (max-width: 768px) {
+    #lunki-field {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 480px) {
+    #lunki-field {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 270px;
+    }
+    
+    .scoreboard {
+        font-size: 10px;
+    }
+}
